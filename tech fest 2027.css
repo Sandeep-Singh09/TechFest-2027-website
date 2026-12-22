@@ -1,0 +1,227 @@
+/* ==================== CUSTOM VARIABLES & BOOTSTRAP OVERRIDES ==================== */
+:root {
+  --tf-primary: #1d70f5;
+  --tf-primary-hover: #1358c9;
+  --tf-accent: #4c2bd9;
+  --tf-accent-hover: #381cb3;
+  --tf-dark-bg: #071936;
+  --tf-radius: 0.75rem;
+
+  /* Overriding Bootstrap 5 CSS custom properties */
+  --bs-primary: #1d70f5;
+  --bs-primary-rgb: 29, 112, 245;
+  --bs-body-font-family: "Inter", system-ui, -apple-system, sans-serif;
+  --bs-link-color: #1d70f5;
+  --bs-link-hover-color: #1358c9;
+}
+
+/* Prevent accidental horizontal overflow across viewports */
+html,
+body {
+  overflow-x: hidden;
+  font-family: var(--bs-body-font-family);
+  scroll-behavior: smooth;
+}
+
+/* ==================== PSEUDO-ELEMENTS (::before & ::after) ==================== */
+.section-heading {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 0.25rem;
+  margin: 0.5rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tf-primary), var(--tf-accent));
+}
+
+.hero-tagline::before {
+  content: ">> ";
+  color: #60a5fa;
+}
+
+/* ==================== HERO SECTION (GRADIENT + BACKGROUND LAYER) ==================== */
+.hero-section {
+  min-height: 72vh;
+  background-color: #071936;
+  background-image:
+    radial-gradient(circle at 80% 25%, rgba(29, 112, 245, 0.35), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(115deg, #051226 0%, #0a2652 60%, #103b7c 100%);
+  background-size: auto, 32px 32px, 32px 32px, cover;
+  padding-block: 3rem;
+}
+
+
+.hero-highlight {
+  color: #2b8cff;
+}
+
+.hero-tagline {
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-description {
+  max-width: 90%;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-img {
+  max-height: 22rem;
+  width: 100%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ==================== COMBINATORS, BOX MODEL & TRANSITIONS ==================== */
+.navbar-nav .nav-link {
+  position: relative;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Child & descendant combinators */
+.info-box > ul,
+.info-box > ol {
+  padding-left: 1.25rem;
+}
+
+.info-box li + li {
+  margin-top: 0.5rem;
+}
+
+/* Event Cards */
+.events-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.event-card {
+  border-radius: var(--tf-radius);
+  border: 1px solid #e5e7eb !important;
+  padding: 1.5rem;
+  margin-bottom: 0.5rem;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12) !important;
+  border-color: var(--tf-primary) !important;
+}
+
+.event-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.event-card:hover .event-icon {
+  transform: scale(1.08);
+}
+
+.icon-purple {
+  background-color: #7c3aed;
+}
+
+.icon-blue {
+  background-color: #0284c7;
+}
+
+.icon-green {
+  background-color: #16a34a;
+}
+
+.event-date {
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+/* Custom Accent Button ("Know More") */
+.btn-accent {
+  background-color: var(--tf-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: var(--tf-accent-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Footer Links */
+footer .footer-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer .footer-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Success Badge */
+.success-badge {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 1.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==================== MEDIA QUERIES (TABLET & MOBILE) ==================== */
+@media (max-width: 991.98px) {
+  .hero-section {
+    min-height: auto;
+    text-align: center;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-section h1 {
+    font-size: 2.25rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+  }
+
+  .event-card {
+    padding: 1.25rem;
+  }
+}
